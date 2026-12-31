@@ -32,7 +32,7 @@ function paint(){
  body.classList.toggle('title-only',!cover&&((t>=12&&t<16)||t>=373));body.classList.toggle('paper',(t>=321&&t<335)||(t>=352&&t<362));ui('tag',text);ui('cc',cover?'':cue[1]);
  ui('part',cover?'챕터':w<680?(i===0?'프롤로그':i===7?'에필로그':'CH. 0'+i):((i>0&&i<7)?'0'+i+'　':'')+c[1]);
  const label=slate()==='ledger'?'월별 가계부':c[4],span=$('inspect').querySelector('span');if(span.textContent!==label)span.textContent=label;
- const alt=cover?'금리에는 높이와 길이가 있다':c[1]+'. '+cue[2]+'. '+cue[1];
+ const alt=cover?'고금리, 얼마나 오래갈까':c[1]+'. '+cue[2]+'. '+cue[1];
  if(canvas.getAttribute('aria-label')!==alt)canvas.setAttribute('aria-label',alt);
  ui('time',fmt(t));$('progress').style.width=t/len*100+'%';if(!dragging)range.value=t;
  range.setAttribute('aria-valuetext',fmt(t)+' '+c[1]);
