@@ -44,21 +44,27 @@ function paint(){
 }
 function startAudio(){
  if(mute||!playing||exporting)return;
- try{audio.currentTime=t;audio.play().catch(err=>{if(playing&&!mute&&err.name!=='AbortError')hint('음악을 재생하지 못했습니다. 소리 버튼을 다시 눌러 주세요.')})}catch{}
+ try{if(Math.abs(audio.currentTime-t)>.02)audio.currentTime=t;audio.play().catch(err=>{if(playing&&!mute&&err.name!=='AbortError')hint('음악을 재생하지 못했습니다. 소리 버튼을 다시 눌러 주세요.')})}catch{}
 }
 const flightTime=()=>2.81+t-7;
 function sync(force=false){
- if(!exporting)HawksBridge.sync(t,playing,force);
- if(!exporting&&playing&&!mute&&audio.readyState>=2&&Math.abs(audio.currentTime-t)>.24)audio.currentTime=t;
+ const run=playing&&(mute||audio.error||audio.paused||(!audio.seeking&&audio.readyState>=3));
+ if(!exporting)HawksBridge.sync(t,!!run,force);
  if(t>=2&&t<7&&!clip.error&&clip.readyState>0&&!clip.seeking&&Math.abs(clip.currentTime-2.81)>.03)clip.currentTime=2.81;
  if(t>=7&&t<12&&!clip.error){
   if((force||Math.abs(clip.currentTime-flightTime())>.16)&&clip.readyState>=1&&!clip.seeking)clip.currentTime=flightTime();
-  if(playing&&clip.paused&&!clip.error)clip.play().catch(()=>{})
+  if(run&&clip.paused&&!clip.error)clip.play().catch(()=>{});else if(!run&&!clip.paused)clip.pause()
  }else if(!clip.paused)clip.pause()
 }
 function tick(now){
  if(!playing)return;
- now=performance.now();t=bound((now-anchor)/1000);
+ now=performance.now();
+ // Keep the score continuous. Only deliberate navigation can seek the soundtrack.
+ if(!mute&&!audio.error&&!audio.paused){
+   if(!audio.seeking&&audio.readyState>=1)t=bound(audio.currentTime);
+   anchor=now-t*1000
+ }else if(!mute&&audio.ended&&t>len-1)t=len;
+ else t=bound((now-anchor)/1000);
  if(t>=len){pause();paint();return}
  const earth=(t>=2.5&&t<7)||(t>=96&&t<99)||(t>=144&&t<148);
  if(now-last>=(earth?32:w<650?30:14)||t<.1){sync();paint();last=now}
