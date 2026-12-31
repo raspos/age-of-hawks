@@ -89,7 +89,13 @@ function title(end=false){
  const en=size*.245,spacing=en*.195;
  c.save();c.letterSpacing=spacing+'px';
  txt('THE AGE OF HAWKS',(W+spacing)/2,ty+size*.855,en,'#d6ccbb',500,'center',W*.83);
- c.restore()
+ c.restore();
+ if(end){
+  const creditSize=Math.max(14,size*.218),tracking=creditSize*.045;
+  c.save();c.letterSpacing=tracking+'px';c.wordSpacing=creditSize*.32+'px';
+  txt('기획·제작 김원',(W+tracking)/2,ty+size*1.76,creditSize,'#d6ccbb',490,'center',W*.83);
+  c.restore()
+ }
  });
 }
 function prologue(){
