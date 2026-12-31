@@ -81,11 +81,17 @@ function central(k,v,u,color=white,scale=1){
 function title(end=false){
  let reveal=end?1:at(35,.79);
  fade(reveal,()=>{
- const ty=.5*H;
  const size=Math.min(W*.167,H*.14);
+ const ty=H*.5-(end?0:size*.215);
 
  c.save();c.translate(W/2,ty);c.letterSpacing=(-size*.061)+"px";
  txt('매의 시대',0,0,size,white,730,'center',W*.85,'M');c.restore();
+ if(!end){
+  const en=size*.245,spacing=en*.195;
+  c.save();c.letterSpacing=spacing+'px';
+  txt('ERA OF HAWKISH',(W+spacing)/2,ty+size*.855,en,'#d6ccbb',500,'center',W*.83);
+  c.restore()
+ }
  });
 }
 function prologue(){
