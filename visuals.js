@@ -3,12 +3,12 @@
 const d=window.FILM_DATA,e=window.EXTRA,b=window.HawksBook,{f}=b,geo=window.HawksGeo;
 const white='#fff9ed',silver='#b4cbd2',dim='#a4bcc5',red='#ff9676',blue='#98dccc',ink='#0d2030';
 const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)),lerp=(a,z,p)=>a+(z-a)*p,smooth=v=>(v=clamp(v),v*v*(3-2*v)),pct=(v,n=2)=>v.toFixed(n)+'%',num=v=>Math.round(v).toLocaleString('ko-KR'),signed=v=>(v>0?'+':'')+v.toFixed(2);
-const pics={};for(const key of ['eye','flight','board','seoul','dinner']){const i=pics[key]=new Image();i.src='media/'+key+(key==='flight'?'.jpg?v=wing3':'.png')}
+const pics={};for(const key of ['eye','flight','board','seoul','dinner']){const i=pics[key]=new Image();i.src='media/'+key+(key==='flight'?'.jpg?v=close4':'.png')}
 const vid=document.getElementById('flight');
 const sheets=[];
 function preloadFrames(){
  if(sheets.length)return;
- for(let n=1;n<=6;n++){const frame=new Image();frame.src='media/sky-'+n+'.jpg?v=wing3';sheets.push(frame)}
+ for(let n=1;n<=6;n++){const frame=new Image();frame.src='media/sky-'+n+'.jpg?v=close4';sheets.push(frame)}
 }
 if(!vid.canPlayType('video/mp4')&&!vid.canPlayType('video/webm'))preloadFrames();
 vid.addEventListener('error',preloadFrames);
@@ -46,8 +46,9 @@ function image(key,fx=.5,fy=.5,cx=.5,cy=.5){
    }
   }
   // Bound the crop so both the subject and the feather detail survive narrow screens.
-  const z=Math.max(W/sw,Math.min(H,W/0.94)/sh);
-  const dx=clamp(W*.5-sw*z*(0.5),W-sw*z,0),dy=(H-sh*z)*.5;
+  const bank=smooth((local-3.50)/1.35);
+  const z=Math.max(W/sw,Math.min(H,W/(.94+.2*bank))/sh);
+  const dx=clamp(W*.5-sw*z*((W/H<1.4?.46+.044*bank:.5)),W-sw*z,0),dy=(H-sh*z)*.5;
   if(dy>0){
    // The sky is unobstructed along both edges throughout the shot.
    c.drawImage(src,ox,oy+2,sw,6,dx,0,sw*z,dy+1);
@@ -82,8 +83,8 @@ function title(end=false){
  fade(reveal,()=>{
  const ty=.5*H;
  const size=Math.min(W*.167,H*.14);
- const track=1+(low?0:1-reveal)*.1;
- c.save();c.translate(W/2,ty);c.letterSpacing=(-size*.061)+"px";c.scale(track,track);
+
+ c.save();c.translate(W/2,ty);c.letterSpacing=(-size*.061)+"px";
  txt('매의 시대',0,0,size,white,730,'center',W*.85,'M');c.restore();
  });
 }
