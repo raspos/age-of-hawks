@@ -11,8 +11,8 @@ const slate=()=>t>=321&&t<352?'ledger':b.chapters[b.index(t)][3];
 let w,h,t=0,last=0,anchor=0,playing=false,cover=!exporting,mute=false,raf=0,allowResume=false,dragging=false,dragPlay=false,tipTimer,touch,accum=0;
 body.classList.toggle('clean',exporting);
 clip.muted=true;audio.volume=.83;
-if(!clip.canPlayType('video/mp4; codecs="avc1.640028"'))clip.src='media/flight.webm?v=wing3';
-clip.onerror=()=>{if(!clip.src.includes('flight.webm'))clip.src='media/flight.webm?v=wing3'};
+if(!clip.canPlayType('video/mp4; codecs="avc1.640028"'))clip.src='media/flight.webm?v=close4';
+clip.onerror=()=>{if(!clip.src.includes('flight.webm'))clip.src='media/flight.webm?v=close4'};
 function hint(s){clearTimeout(tipTimer);ui('hint',s);tipTimer=setTimeout(()=>ui('hint',''),2500)}
 function playIcons(){
  $('play').innerHTML=playing?sym('M8 5v14M16 5v14'):t>=len?sym('M4 4v6h6M5 9a8 8 0 1 1 0 6'):sym('M6 4l13 8-13 8Z');
