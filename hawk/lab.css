@@ -1,0 +1,104 @@
+.hawks-lab {
+  --text:#efefed;--rule:#393d42;--down:#82b8ef;--up:#fa7568;--quiet:#b1b8c1;--paper:#15181c;
+  max-width:800px;margin:auto;color:var(--text);font:400 16px/1.68 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:left;word-break:keep-all;overflow-wrap:anywhere;
+  padding:6px 0 14px;container-type:inline-size;color-scheme:dark;user-select:text
+}
+.hawks-lab * {box-sizing:border-box}
+.hawks-lab [hidden] {display:none!important}
+.hawks-lab :focus-visible {outline:2px solid #9fc8f1;outline-offset:4px}
+.hawks-lab .hot{color:var(--up)}
+.hawks-lab .cold{color:var(--down)}
+.hawks-lab p {margin:12px 0 19px;font-size:1em;line-height:1.7;color:#d9dce0}
+.hawks-lab .hl-kicker {font:600 11px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.15em;color:var(--up)}
+.hawks-lab h3 {font-size:clamp(23px,3.6vw,34px);line-height:1.27;font-weight:620;letter-spacing:-.045em;color:var(--text);margin:8px 0 20px}
+.hawks-lab h4 {font-size:1em;line-height:1.45;color:#fafafa;margin:23px 0 10px;font-weight:600;letter-spacing:-.02em}
+.hawks-lab hr {height:1px;background:var(--rule);margin:30px 0;border:none}
+.hawks-lab p.hl-note,.hawks-lab .hl-axis,.hawks-lab .hl-key,.hawks-lab .hl-links {font-size:14px;line-height:1.65;color:var(--quiet)}
+.hawks-lab .hl-links {display:flex;gap:5px 18px;flex-wrap:wrap;margin-top:18px}
+.hawks-lab a {color:#c6d8e9;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#526474;padding:.32em 0}
+.hawks-lab a:hover {color:#fff}
+.hawks-lab details {border-top:1px solid var(--rule)}
+.hawks-lab details[open] {padding-bottom:14px}
+.hawks-lab summary {list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:12px;min-height:51px;font-size:15px;font-weight:600;padding:10px 0}
+.hawks-lab summary::-webkit-details-marker {display:none}
+.hawks-lab summary::after {content:"+";color:var(--quiet);font:300 21px/1 sans-serif}
+.hawks-lab details[open]>summary::after {content:"−";color:var(--up)}
+.hawks-lab .hl-lead {display:flex;flex-direction:column;gap:5px;padding:8px 0 18px;margin:12px 0;text-align:left;border-bottom:1px solid var(--rule)}
+.hawks-lab .hl-lead span {color:var(--quiet);font-size:14px}
+.hawks-lab .hl-lead strong {letter-spacing:-.045em;font-size:clamp(26px,6vw,44px);font-weight:570;line-height:1.34}
+.hawks-lab .hl-field {display:flex;flex-direction:column;gap:3px;min-width:0;padding:0 0 14px}
+.hawks-lab .hl-field span,.hawks-lab .hl-range span {font-size:14px;color:var(--quiet)}
+.hawks-lab select,.hawks-lab input[type=number] {
+  display:block;width:100%;min-width:0;max-width:100%;min-height:46px;border-radius:4px;border:1px solid #494f58;color:var(--text);background:var(--paper);
+  font:inherit;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums;padding:9px 11px;margin:0;letter-spacing:-.02em;touch-action:manipulation
+}
+.hawks-lab input:invalid {border-color:var(--up)}
+.hawks-lab select{cursor:pointer}
+.hawks-lab :disabled {opacity:.5;cursor:not-allowed}
+.hawks-lab .hl-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.hawks-lab .hl-range {display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 6px;margin:8px 0 12px}
+.hawks-lab .hl-range b {font-weight:560;color:var(--text)}
+.hawks-lab input[type=range] {display:block;grid-column:1/-1;accent-color:var(--up);appearance:auto;width:100%;max-width:none;height:32px;margin:0;cursor:pointer;touch-action:pan-y;background:transparent;border:0}
+.hawks-lab input[type=range]:disabled {cursor:not-allowed}
+.hawks-lab .hl-choice,.hawks-lab .hl-presets {display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.hawks-lab button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;width:auto;padding:9px 10px;letter-spacing:-.02em;
+  font:inherit;line-height:1.3;font-size:15px;font-weight:520;color:var(--text);cursor:pointer;border-radius:4px;background:transparent;
+  border:1px solid var(--rule);text-align:center;touch-action:manipulation
+}
+.hawks-lab .hl-choice button,.hawks-lab .hl-presets button {flex:1 1 auto;white-space:nowrap}
+.hawks-lab button:enabled:hover {border-color:#a6acb4}
+.hawks-lab button[aria-pressed=true]:not(.hl-mountain) {background:#ebe9e3;color:#191c20;border-color:#ebe9e3;font-weight:650}
+.hawks-lab button.hl-action {padding:5px 0;color:var(--quiet);font-size:14px;border:0;border-radius:0;text-decoration:underline;text-underline-offset:4px;margin-bottom:16px}
+.hawks-lab button.hl-action:hover {color:var(--text)}
+.hawks-lab .hl-probe,.hawks-lab .hl-axis,.hawks-lab .hl-path,.hawks-lab .hl-key {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 12px}
+.hawks-lab .hl-probe {margin:12px 0 7px;font-size:15px}
+.hawks-lab .hl-probe b {font-weight:550}
+.hawks-lab .hl-probe output {color:var(--text);font-size:15px}
+.hawks-lab .hl-axis{font-size:12px;letter-spacing:.015em}
+.hawks-lab .hl-key {margin:12px 0 8px;justify-content:flex-start;font-size:13px}
+.hawks-lab .hl-path {justify-content:flex-start;font-size:clamp(14px,2vw,20px)}
+.hawks-lab .hl-path i {font-style:normal;color:#9fabb6}
+.hawks-lab .hl-trend {height:clamp(115px,25vw,174px);background:linear-gradient(180deg,#fff0,#fff1);border-block:1px solid var(--rule);margin:5px 0}
+.hawks-lab .hl-trend svg {display:block;width:100%;height:100%;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.hawks-lab .hl-trend path, .hawks-lab .hl-trend line {fill:none;vector-effect:non-scaling-stroke}
+.hawks-lab .hl-line {stroke:var(--up);stroke-width:2;stroke-linejoin:round}
+.hawks-lab .hl-scan {stroke:var(--text);stroke-opacity:.64;stroke-width:1}
+.hawks-lab .hl-hair {stroke:#64666b;stroke-width:1;stroke-dasharray:3 3}
+.hawks-lab .hl-trend circle {fill:#fff}
+.hawks-lab input.hl-scrub {margin-bottom:16px}
+.hawks-lab .hl-scroll {overflow-x:auto;margin:12px 0;max-width:100%;scrollbar-width:thin}
+.hawks-lab table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.hawks-lab th,.hawks-lab td {font-weight:400;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule);padding:9px 5px;vertical-align:middle}
+.hawks-lab thead th {color:var(--quiet);font-size:13px}
+.hawks-lab th:first-child {text-align:left;padding-left:0;white-space:normal}
+.hawks-lab tr>*:last-child {padding-right:0}
+.hawks-lab .hl-dots>div,.hawks-lab .hl-clock,.hawks-lab button.hl-mountain {
+  display:grid;align-items:center;grid-template-columns:65px minmax(0,1fr) 52px;gap:8px;font-size:14px;text-align:left;padding:8px 0
+}
+.hawks-lab button.hl-mountain {width:100%;grid-template-columns:48px minmax(0,1fr) 42px;padding:5px 6px;border-color:transparent;color:var(--quiet);border-radius:2px}
+.hawks-lab button.hl-mountain[aria-pressed=true] {background:#ffffff12;color:white}
+.hawks-lab .hl-band {display:flex;background:#ffffff0d;min-width:0}
+.hawks-lab .hl-band i {display:block;height:19px;background:var(--up)}
+.hawks-lab .hl-band i+i,.hawks-lab .hl-clock+.hl-clock .hl-band i {background:#b6c1cf}
+.hawks-lab .hl-dots b,.hawks-lab .hl-mountain span:last-child,.hawks-lab .hl-clock span:last-child{text-align:right;font-weight:500}
+.hawks-lab .hl-dots span:nth-child(2),.hawks-lab .hl-seats {display:flex;flex-wrap:wrap;gap:6px}
+.hawks-lab .hl-dots i,.hawks-lab .hl-seats i {width:13px;height:13px;border-radius:50%;background:currentColor}
+.hawks-lab .hl-seats {gap:11px;margin:10px 0 16px}
+.hawks-lab .hl-seats i {width:19px;height:19px}
+@container (max-width:475px) {
+  .hawks-lab .hl-grid{gap:0 8px}
+  .hawks-lab button{font-size:13.5px;padding-inline:7px}
+  .hawks-lab .hl-field span,.hawks-lab .hl-range span{font-size:13px}
+  .hawks-lab .hl-dots i {width:10px;height:10px}
+  .hawks-lab .hl-dots span:nth-child(2){gap:4px}
+  .hawks-lab .hl-lead strong{font-size:clamp(22px,8cqw,32px)}
+  .hawks-lab p.hl-note,.hawks-lab table,.hawks-lab .hl-links{font-size:13px}
+  .hawks-lab .hl-probe output{font-size:14px}
+  .hawks-lab select,.hawks-lab input[type=number]{padding-inline:6px}
+}
+@container (max-width:305px) {
+  .hawks-lab .hl-grid{grid-template-columns:minmax(0,1fr)}
+  .hawks-lab .hl-clock{grid-template-columns:55px minmax(0,1fr) 52px;font-size:13px}
+}

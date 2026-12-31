@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "checked": "2026-12-31",
+  "mode": "network",
+  "bok": {
+    "date": "2026-11-26",
+    "rate": 3.25,
+    "bp": 25.0
+  },
+  "debt": {
+    "asOf": "2026-11-30",
+    "curve": "2026-12-23",
+    "rate": 5.03,
+    "bn": [
+      46.0,
+      152.3,
+      258.5
+    ]
+  },
+  "bis": {
+    "period": "2026-Q2",
+    "G": 42.3,
+    "N": 102.4,
+    "H": 81.0
+  },
+  "world": {
+    "rates": {
+      "AU": {
+        "rate": 4.85,
+        "date": "2026-12-17",
+        "updated": true
+      },
+      "BR": {
+        "date": "2026-12-21",
+        "rate": 13.75,
+        "updated": false
+      },
+      "CA": {
+        "date": "2026-12-18",
+        "rate": 2.75,
+        "updated": false
+      },
+      "CH": {
+        "date": "2026-12-21",
+        "rate": 0.0,
+        "updated": false
+      },
+      "CL": {
+        "date": "2026-12-21",
+        "rate": 4.75,
+        "updated": false
+      },
+      "CN": {
+        "date": "2026-12-21",
+        "rate": 3.0,
+        "updated": false
+      },
+      "CO": {
+        "date": "2026-12-21",
+        "rate": 12.5,
+        "updated": false
+      },
+      "CZ": {
+        "date": "2026-12-18",
+        "rate": 4.0,
+        "updated": false
+      },
+      "DK": {
+        "date": "2026-12-18",
+        "rate": 2.35,
+        "updated": false
+      },
+      "GB": {
+        "date": "2026-12-18",
+        "rate": 4.0,
+        "updated": false
+      },
+      "HK": {
+        "date": "2026-12-17",
+        "rate": 4.5,
+        "updated": false
+      },
+      "HU": {
+        "date": "2026-12-16",
+        "rate": 5.5,
+        "updated": false
+      },
+      "ID": {
+        "date": "2026-12-21",
+        "rate": 6.25,
+        "updated": false
+      },
+      "IL": {
+        "date": "2026-11-30",
+        "rate": 3.25,
+        "updated": false
+      },
+      "IN": {
+        "date": "2026-12-04",
+        "rate": 6.0,
+        "updated": false
+      },
+      "IS": {
+        "date": "2026-12-21",
+        "rate": 8.0,
+        "updated": false
+      },
+      "JP": {
+        "date": "2026-12-21",
+        "rate": 1.5,
+        "updated": false
+      },
+      "KR": {
+        "date": "2026-12-07",
+        "rate": 3.25,
+        "updated": false
+      },
+      "KW": {
+        "date": "2026-12-21",
+        "rate": 4.0,
+        "updated": false
+      },
+      "MA": {
+        "date": "2026-12-15",
+        "rate": 2.25,
+        "updated": false
+      },
+      "MK": {
+        "date": "2026-12-10",
+        "rate": 4.25,
+        "updated": false
+      },
+      "MX": {
+        "date": "2026-12-21",
+        "rate": 6.25,
+        "updated": false
+      },
+      "MY": {
+        "date": "2026-12-21",
+        "rate": 2.75,
+        "updated": false
+      },
+      "NO": {
+        "date": "2026-12-17",
+        "rate": 4.5,
+        "updated": false
+      },
+      "NZ": {
+        "date": "2026-12-18",
+        "rate": 3.0,
+        "updated": false
+      },
+      "PE": {
+        "date": "2026-12-18",
+        "rate": 4.5,
+        "updated": false
+      },
+      "PH": {
+        "date": "2026-12-18",
+        "rate": 5.75,
+        "updated": false
+      },
+      "PL": {
+        "date": "2026-12-21",
+        "rate": 3.75,
+        "updated": false
+      },
+      "RO": {
+        "date": "2026-12-21",
+        "rate": 6.5,
+        "updated": false
+      },
+      "RS": {
+        "date": "2026-12-11",
+        "rate": 6.0,
+        "updated": false
+      },
+      "RU": {
+        "date": "2026-12-21",
+        "rate": 14.0,
+        "updated": false
+      },
+      "SA": {
+        "date": "2026-12-13",
+        "rate": 4.75,
+        "updated": false
+      },
+      "SE": {
+        "date": "2026-12-21",
+        "rate": 2.0,
+        "updated": false
+      },
+      "TH": {
+        "date": "2026-12-23",
+        "rate": 1.0,
+        "updated": false
+      },
+      "TR": {
+        "date": "2026-12-18",
+        "rate": 36.0,
+        "updated": false
+      },
+      "US": {
+        "date": "2026-12-21",
+        "rate": 4.125,
+        "updated": false
+      },
+      "XM": {
+        "date": "2026-12-23",
+        "rate": 2.75,
+        "updated": false
+      },
+      "ZA": {
+        "date": "2026-12-18",
+        "rate": 7.25,
+        "updated": false
+      },
+      "TW": {
+        "date": "2026-12-18",
+        "rate": 2.125,
+        "updated": false
+      }
+    },
+    "index": {
+      "month": "2026-11",
+      "higher": 20,
+      "lower": 4,
+      "flat": 12,
+      "equal": 44.4444,
+      "gdp2024": 54.8798
+    }
+  }
+}
