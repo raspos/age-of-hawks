@@ -55,10 +55,13 @@ dialog::backdrop{background:#040609ca;backdrop-filter:blur(7px)}#dialog header{d
 #alleyBrand{font-size:min(3.78vw,6.72dvh);text-align:center;position:absolute;left:50.38%;top:calc(50% - min(3.12vw,5.55dvh));opacity:0;transform:translate(-50%,-50%);color:#f8f6ef;text-shadow:0 .03em .24em #040b12b8;white-space:nowrap;line-height:1;pointer-events:none}
 #alleyBrand strong{display:block;font:805 1em/1 Pretendard;letter-spacing:-.061em}
 #alleyBrand span{display:block;font:550 .39em/1.05 Pretendard;letter-spacing:.285em;text-indent:.285em;margin-top:.76em}
-#screen #alleyBrand{position:static;opacity:1;transform:none;font-size:clamp(20px,min(2.12vw,3.78vh),46px)}
-.cover #screen #alleyBrand{font-size:clamp(24px,min(3.78vw,6.72vh),86px)}
-@media(max-aspect-ratio:21/20){.cover #screen #alleyBrand{font-size:clamp(24px,7vw,52px)}}
-@media(max-height:520px){#screen #alleyBrand{font-size:18px}.cover #screen #alleyBrand{font-size:min(4vw,7vh)}}
+#screen .brand{display:none}
+#screen #top{justify-content:flex-end}
+.cover #screen #top{justify-content:flex-start}
+.cover #screen .brand{display:block}
+.cover #screen #alleyBrand{position:static;opacity:1;transform:none;font-size:clamp(20px,min(2.835vw,5.04dvh),64.5px)}
+@media(max-aspect-ratio:21/20){.cover #screen #alleyBrand{font-size:clamp(20px,5.25vw,39px)}}
+@media(max-height:520px){.cover #screen #alleyBrand{font-size:min(3vw,5.25vh)}}
 /* The last #stage rules in Road to $50K replace the earlier pill with a full-frame target. */
 #screen #start{appearance:none;-webkit-appearance:none;display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;transform:none;background:transparent;color:#fff;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #screen #start span{display:grid;place-items:center;position:absolute;left:calc(max(3.8vw,env(safe-area-inset-left)) - 10px);bottom:max(4.4vh,env(safe-area-inset-bottom));width:clamp(44px,3.3vw,84px);height:clamp(44px,3.6vw,84px);pointer-events:none;color:inherit;border:0;padding:0}
