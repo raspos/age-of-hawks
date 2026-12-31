@@ -11,8 +11,8 @@ const slate=()=>t>=321&&t<352?'ledger':b.chapters[b.index(t)][3];
 let w,h,t=0,last=0,anchor=0,playing=false,cover=!exporting,mute=false,raf=0,allowResume=false,dragging=false,dragPlay=false,tipTimer,touch,accum=0;
 body.classList.toggle('clean',exporting);
 clip.muted=true;audio.volume=.83;
-if(!clip.canPlayType('video/mp4; codecs="avc1.640028"'))clip.src='media/flight.webm';
-clip.onerror=()=>{if(!clip.src.endsWith('webm'))clip.src='media/flight.webm'};
+if(!clip.canPlayType('video/mp4; codecs="avc1.640028"'))clip.src='media/flight.webm?v=wing3';
+clip.onerror=()=>{if(!clip.src.includes('flight.webm'))clip.src='media/flight.webm?v=wing3'};
 function hint(s){clearTimeout(tipTimer);ui('hint',s);tipTimer=setTimeout(()=>ui('hint',''),2500)}
 function playIcons(){
  $('play').innerHTML=playing?sym('M8 5v14M16 5v14'):t>=len?sym('M4 4v6h6M5 9a8 8 0 1 1 0 6'):sym('M6 4l13 8-13 8Z');
@@ -27,11 +27,6 @@ function size(){
 }
 function paint(){
  const i=b.index(t),c=b.chapters[i],cue=b.cue(t);
- const nativeShot=!exporting&&playing&&t>=7&&t<12&&!clip.error&&clip.readyState>=2;
- clip.classList.toggle('screen-flight',nativeShot);
- if(nativeShot){
-   clip.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 52%;opacity:'+(.91*Math.max(.003,Math.min(1,(t-7)/.67,(12-t)/.55)))
- }else if(clip.style.length)clip.removeAttribute('style');
  const text=HawksVisuals.draw(ctx,w,h,t,state,motion.matches&&!exporting,cover);
  body.classList.toggle('cover',cover);body.classList.toggle('blackout',!cover&&playing&&((t>=12&&t<16)||t>372.95&&t<len));
  body.classList.toggle('title-only',!cover&&((t>=12&&t<16)||t>=373));body.classList.toggle('paper',(t>=321&&t<335)||(t>=352&&t<362));ui('tag',text);ui('cc',cover?'':cue[1]);
@@ -46,13 +41,13 @@ function startAudio(){
  if(mute||!playing||exporting)return;
  try{if(Math.abs(audio.currentTime-t)>.02)audio.currentTime=t;audio.play().catch(err=>{if(playing&&!mute&&err.name!=='AbortError')hint('음악을 재생하지 못했습니다. 소리 버튼을 다시 눌러 주세요.')})}catch{}
 }
-const flightTime=()=>2.81+t-7;
+const flightTime=()=>0.5+t-7;
 function sync(force=false){
  const run=playing&&(mute||audio.error||audio.paused||(!audio.seeking&&audio.readyState>=3));
  if(!exporting)HawksBridge.sync(t,!!run,force);
- if(t>=2&&t<7&&!clip.error&&clip.readyState>0&&!clip.seeking&&Math.abs(clip.currentTime-2.81)>.03)clip.currentTime=2.81;
- if(t>=7&&t<12&&!clip.error){
-  if((force||Math.abs(clip.currentTime-flightTime())>.16)&&clip.readyState>=1&&!clip.seeking)clip.currentTime=flightTime();
+ if(t>=2&&t<6.5&&!clip.error&&clip.readyState>0&&!clip.seeking&&Math.abs(clip.currentTime)>.03)clip.currentTime=0;
+ if(t>=6.5&&t<12&&!clip.error){
+  if((force||Math.abs(clip.currentTime-flightTime())>.20)&&clip.readyState>=1&&!clip.seeking)clip.currentTime=flightTime();
   if(run&&clip.paused&&!clip.error)clip.play().catch(()=>{});else if(!run&&!clip.paused)clip.pause()
  }else if(!clip.paused)clip.pause()
 }
@@ -76,7 +71,7 @@ function play(){
  sync(true);startAudio();playIcons();paint();raf=requestAnimationFrame(tick)
 }
 function pause(){
- playing=false;cancelAnimationFrame(raf);clip.pause();HawksBridge.pause();audio.pause();if(clip.classList.contains('screen-flight'))paint();body.classList.remove('blackout');playIcons()
+ playing=false;cancelAnimationFrame(raf);clip.pause();HawksBridge.pause();audio.pause();body.classList.remove('blackout');playIcons()
 }
 function seek(n){
  cover=false;t=bound(n);anchor=performance.now()-t*1000;
@@ -101,7 +96,7 @@ function open(key,code){
  else if(key==='live'){if(window.HawksLive)HawksLive.render(article);else article.textContent='갱신 모듈을 열지 못했습니다. 검증본은 '+d.asOf+' 기준입니다.'}
  else{
   HawksLab.render(article,key,d,state,code);
-  if(key==='sources')article.insertAdjacentHTML('beforeend','<footer class="credits"><h3>영상과 음악</h3>활공 실사　<a target="_blank" rel="noopener" href="https://www.pexels.com/video/hawk-soaring-through-clear-blue-sky-36221445/">Petra Nesti · Hawk Soaring Through Clear Blue Sky</a>　<a target="_blank" rel="noopener" href="https://www.pexels.com/license/">Pexels License</a><br>원본 일부를 화면비에 맞게 자르고 색을 보정했습니다. 음성 트랙은 사용하지 않았습니다. 원본에 기재된 분류를 따랐으며 세부 종은 판정하지 않았습니다.<br>뉴욕 월가　<a href="https://www.pexels.com/video/vibrant-new-york-city-street-scene-at-wall-street-37558975/" target="_blank" rel="noopener">Andres Daza</a><br>뉴욕증권거래소　<a href="https://www.pexels.com/video/finance-nyse-wall-street-new-york-city-4319342/" target="_blank" rel="noopener">CityXcape</a><br>항만　<a href="https://www.pexels.com/video/container-ship-in-harbor-10452360/" target="_blank" rel="noopener">Glenn Langhorst</a><br>워싱턴 내셔널 몰　<a href="https://www.pexels.com/video/wide-angle-shot-of-washington-dc-6935677/" target="_blank" rel="noopener">Falk Puschmann</a><br>워싱턴 거리　<a href="https://www.pexels.com/video/street-in-washington-dc-6581274/" target="_blank" rel="noopener">Kelly</a><br>한국은행 앞　<a href="https://www.pexels.com/video/busy-seoul-street-traffic-aerial-view-37971708/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>서울 횡단보도　<a href="https://www.pexels.com/video/dynamic-cityscape-in-downtown-seoul-37998926/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>서울 야경　<a href="https://www.pexels.com/video/time-lapse-of-traffic-in-the-city-26690703/" target="_blank" rel="noopener">Timo Volz</a> · <a href="https://www.pexels.com/video/gangnam-on-a-rainy-night-16046512/" target="_blank" rel="noopener">Alex Grant</a> · <a href="https://www.pexels.com/video/scenic-seoul-cityscape-at-twilight-37522118/" target="_blank" rel="noopener">Jueon Kim 김주언</a> · <a href="https://www.pexels.com/video/evening-commute-in-urban-seoul-street-31695732/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>도시 자료 영상은 촬영 당시 거리 풍경이며 특정 차주와 관련이 없습니다.<br>매의 눈·회의실·서울 주거지·식탁·납입 안내서 배경은 OpenAI 이미지 생성 도구로 재현했습니다. 대출 서류는 가계대출 잔액 평균금리 또는 입력한 대출 조건으로 계산한 예시입니다. 워싱턴과 서울 거리 영상은 장소를 보여 주기 위한 자료입니다.<br>음악과 효과음　Sound로 생성한 오리지널 음원 편집·믹스<br>글꼴　Pretendard Variable · Noto Serif KR　/　SIL OFL<br>기획·데이터 분석　databrew　/　BREWMENTARY</footer>')
+  if(key==='sources')article.insertAdjacentHTML('beforeend','<footer class="credits"><h3>영상과 음악</h3>황조롱이 비행 실사　<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Hen_Kestrel_hunting._Falco_tinnunculus_video.webm">Gailhampshire (gails_pictures) · Hen Kestrel hunting. Falco tinnunculus</a>　<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a target="_blank" rel="noopener" href="https://www.flickr.com/photos/gails_pictures/22581333804">촬영 원본</a><br>일부 구간을 발췌해 구도와 색을 조정하고 초당 25프레임을 24프레임으로 재생했습니다. 원음은 사용하지 않았습니다.<br><br>이하 실사 영상　<a target="_blank" rel="noopener" href="https://www.pexels.com/license/">Pexels License</a><br>뉴욕 월가　<a href="https://www.pexels.com/video/vibrant-new-york-city-street-scene-at-wall-street-37558975/" target="_blank" rel="noopener">Andres Daza</a><br>뉴욕증권거래소　<a href="https://www.pexels.com/video/finance-nyse-wall-street-new-york-city-4319342/" target="_blank" rel="noopener">CityXcape</a><br>항만　<a href="https://www.pexels.com/video/container-ship-in-harbor-10452360/" target="_blank" rel="noopener">Glenn Langhorst</a><br>워싱턴 내셔널 몰　<a href="https://www.pexels.com/video/wide-angle-shot-of-washington-dc-6935677/" target="_blank" rel="noopener">Falk Puschmann</a><br>워싱턴 거리　<a href="https://www.pexels.com/video/street-in-washington-dc-6581274/" target="_blank" rel="noopener">Kelly</a><br>한국은행 앞　<a href="https://www.pexels.com/video/busy-seoul-street-traffic-aerial-view-37971708/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>서울 횡단보도　<a href="https://www.pexels.com/video/dynamic-cityscape-in-downtown-seoul-37998926/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>서울 야경　<a href="https://www.pexels.com/video/time-lapse-of-traffic-in-the-city-26690703/" target="_blank" rel="noopener">Timo Volz</a> · <a href="https://www.pexels.com/video/gangnam-on-a-rainy-night-16046512/" target="_blank" rel="noopener">Alex Grant</a> · <a href="https://www.pexels.com/video/scenic-seoul-cityscape-at-twilight-37522118/" target="_blank" rel="noopener">Jueon Kim 김주언</a> · <a href="https://www.pexels.com/video/evening-commute-in-urban-seoul-street-31695732/" target="_blank" rel="noopener">FREE VIDEO HAPPY</a><br>도시 자료 영상은 촬영 당시 거리 풍경이며 특정 차주와 관련이 없습니다.<br>매의 눈·회의실·서울 주거지·식탁·납입 안내서 배경은 OpenAI 이미지 생성 도구로 재현했습니다. 대출 서류는 가계대출 잔액 평균금리 또는 입력한 대출 조건으로 계산한 예시입니다. 워싱턴과 서울 거리 영상은 장소를 보여 주기 위한 자료입니다.<br>음악과 효과음　Sound로 생성한 오리지널 음원 편집·믹스<br>글꼴　Pretendard Variable · Noto Serif KR　/　SIL OFL<br>기획·데이터 분석　databrew　/　BREWMENTARY</footer>')
  }
  article.querySelectorAll('[data-start]').forEach(el=>el.onclick=()=>jump(Number(el.dataset.start)));
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('close').focus({preventScroll:true})

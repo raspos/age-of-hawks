@@ -3,12 +3,12 @@
 const d=window.FILM_DATA,e=window.EXTRA,b=window.HawksBook,{f}=b,geo=window.HawksGeo;
 const white='#fff9ed',silver='#b4cbd2',dim='#a4bcc5',red='#ff9676',blue='#98dccc',ink='#0d2030';
 const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)),lerp=(a,z,p)=>a+(z-a)*p,smooth=v=>(v=clamp(v),v*v*(3-2*v)),pct=(v,n=2)=>v.toFixed(n)+'%',num=v=>Math.round(v).toLocaleString('ko-KR'),signed=v=>(v>0?'+':'')+v.toFixed(2);
-const pics={};for(const key of ['eye','flight','board','seoul','dinner']){const i=pics[key]=new Image();i.src='media/'+key+(key==='flight'?'.jpg':'.png')}
+const pics={};for(const key of ['eye','flight','board','seoul','dinner']){const i=pics[key]=new Image();i.src='media/'+key+(key==='flight'?'.jpg?v=wing3':'.png')}
 const vid=document.getElementById('flight');
 const sheets=[];
 function preloadFrames(){
  if(sheets.length)return;
- for(let n=1;n<=6;n++){const frame=new Image();frame.src='media/sky-'+n+'.jpg';sheets.push(frame)}
+ for(let n=1;n<=6;n++){const frame=new Image();frame.src='media/sky-'+n+'.jpg?v=wing3';sheets.push(frame)}
 }
 if(!vid.canPlayType('video/mp4')&&!vid.canPlayType('video/webm'))preloadFrames();
 vid.addEventListener('error',preloadFrames);
@@ -32,16 +32,32 @@ function fade(a,fn){if(a<=0)return;c.save();c.globalAlpha*=clamp(a);fn();c.resto
 function gradient(ax,ay,bx,by,stops){let g=c.createLinearGradient(ax,ay,bx,by);stops.forEach(([p,k])=>g.addColorStop(p,k));return g}
 function black(a){if(a>0)rect(0,0,W,H,'rgba(0,0,0,'+clamp(a)+')')}
 function image(key,fx=.5,fy=.5,cx=.5,cy=.5){
- if(key==='flight'&&(vid.readyState<2||vid.error||Math.abs(vid.currentTime-(2.81+(T-29)*5/6))>.33)){
-  preloadFrames();
-  const n=clamp(Math.floor(15+(T-29)*12.5),0,89),sheet=sheets[Math.floor(n/15)],w=432,h=600;
-  if(sheet?.naturalWidth){
-   const z=Math.max(W/w,H/h);
-   c.drawImage(sheet,(n%5)*w,(Math.floor(n/5)%3)*h,w,h,clamp(W*cx-fx*w*z,W-w*z,0),clamp(H*cy-fy*h*z,H-h*z,0),w*z,h*z);
-   tag='실사  ·  Petra Nesti  /  Pexels';return
+ if(key==='flight'){
+  const local=(T-29)*5/6+.5;
+  let src=vid,ox=0,oy=0,sw=vid.videoWidth,sh=vid.videoHeight;
+  if(!sw||vid.readyState<2||vid.error||Math.abs(vid.currentTime-local)>.33){
+   preloadFrames();
+   const n=clamp(Math.floor(local*12),0,71),sheet=sheets[Math.floor(n/12)];
+   if(sheet?.naturalWidth){
+    src=sheet;sw=640;sh=360;ox=n%4*sw;oy=Math.floor(n/4)%3*sh;
+   }else{
+    src=pics.flight;sw=src.naturalWidth;sh=src.naturalHeight;
+    if(!sw||!sh)return
+   }
   }
+  // Bound the crop so both the subject and the feather detail survive narrow screens.
+  const z=Math.max(W/sw,Math.min(H,W/0.94)/sh);
+  const dx=clamp(W*.5-sw*z*(0.5),W-sw*z,0),dy=(H-sh*z)*.5;
+  if(dy>0){
+   // The sky is unobstructed along both edges throughout the shot.
+   c.drawImage(src,ox,oy+2,sw,6,dx,0,sw*z,dy+1);
+   c.drawImage(src,ox,oy+sh-8,sw,6,dx,H-dy-1,sw*z,dy+1)
+  }
+  c.drawImage(src,ox,oy,sw,sh,dx,dy,sw*z,sh*z);
+  if(dy>0)rect(0,0,W,H,gradient(0,0,0,H,[[0,'#061421ad'],[.32,'#06142100'],[.68,'#06142100'],[1,'#05121ed1']]));
+  return
  }
- const i=key==='flight'&&vid.readyState>=2&&!vid.error?vid:pics[key];
+ const i=pics[key];
  const w=i.videoWidth||i.naturalWidth,h=i.videoHeight||i.naturalHeight;if(!w||!h)return;
  const useH=portrait&&cover&&key==="eye"?.77*H:H;
  const z=Math.max(W/w,useH/h);
@@ -96,9 +112,8 @@ function prologue(){
   });
  }
  if(T>=29&&T<35){
-  if(vid.classList.contains('screen-flight')){tag='실사  ·  Petra Nesti  /  Pexels';return}
-  tag=vid.readyState>=2?'실사  ·  Petra Nesti  /  Pexels':'실사 스틸  ·  Petra Nesti  /  Pexels';
-  fade(at(29,.8),()=>{image('flight',.5,.52);black(.09)});
+  tag='Gailhampshire  ·  CC BY 2.0';
+  fade(at(29,.8),()=>image('flight'));
   black(at(34.35,.65));
  }else if(T>=35){black(1);title();black(at(39.4,.6))}
 }
