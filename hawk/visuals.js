@@ -88,7 +88,7 @@ function title(end=false){
  txt('매의 시대',0,0,size,white,730,'center',W*.85,'M');c.restore();
  const en=size*.245,spacing=en*.195;
  c.save();c.letterSpacing=spacing+'px';
- txt('ERA OF HAWKISH',(W+spacing)/2,ty+size*.855,en,'#d6ccbb',500,'center',W*.83);
+ txt('THE AGE OF HAWKS',(W+spacing)/2,ty+size*.855,en,'#d6ccbb',500,'center',W*.83);
  c.restore()
  });
 }

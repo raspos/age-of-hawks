@@ -1,6 +1,6 @@
 # BREWMENTARY 〈매의 시대〉
 
-금리에는 높이와 길이가 있다
+고금리, 얼마나 오래갈까
 
 [작품 보기](https://hawk.databrew.co.kr/) · 데이터브루 · 6분 18초
 
